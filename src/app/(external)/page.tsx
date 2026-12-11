@@ -54,8 +54,8 @@ export default function Home() {
         isPartOf: { "@id": `${APP_CONFIG.url}/#website` },
         author: {
           "@type": "Person",
-          name: "Arham Khan",
-          url: "https://github.com/arhamkhnz",
+          name: "Zakari Adamu",
+          url: "https://github.com/ZakariAdamu",
         },
       },
     ],
@@ -80,7 +80,7 @@ export default function Home() {
             prefetch={false}
           >
             <AppLogo className="size-4 shrink-0" />
-            <span>Studio Admin</span>
+            <span>EduNexus</span>
           </Link>
           <LandingThemeSwitcher />
         </header>

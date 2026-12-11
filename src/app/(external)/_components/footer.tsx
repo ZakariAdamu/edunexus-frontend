@@ -11,26 +11,31 @@ export function Footer() {
           Brought to you by{" "}
           <a
             className="text-foreground decoration-border hover:decoration-foreground underline underline-offset-4 transition-colors"
-            href="https://x.com/arhamkhnz"
+            href="https://x.com/ojonimizakari"
             target="_blank"
             rel="noreferrer"
           >
-            @arhamkhnz
+            @zakariadamu
           </a>
         </p>
         <div className="flex items-center gap-3">
           <Button asChild size="icon-sm" variant="link">
             <a
-              href="https://github.com/arhamkhnz"
+              href="https://github.com/ZakariAdamu"
               target="_blank"
               rel="noreferrer"
-              aria-label="Visit @arhamkhnz on GitHub"
+              aria-label="Visit @zakariadamu on GitHub"
             >
               <SimpleIcon icon={siGithub} aria-hidden className="size-4.5 fill-current" />
             </a>
           </Button>
           <Button asChild size="icon-sm" variant="link">
-            <a href="https://x.com/arhamkhnz" target="_blank" rel="noreferrer" aria-label="Visit @arhamkhnz on X">
+            <a
+              href="https://x.com/ojonimizakari"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit @ojonimizakari on X"
+            >
               <SimpleIcon icon={siX} aria-hidden className="size-4 fill-current" />
             </a>
           </Button>
