@@ -20,11 +20,27 @@ export const THEME_PRESET_OPTIONS = [
     },
   },
   {
+    label: "academic-blue",
+    value: "academic-blue",
+    primary: {
+      light: "oklch(0.48 0.19 258)",
+      dark: "oklch(0.65 0.19 255)",
+    },
+  },
+  {
     label: "Brutalist",
     value: "brutalist",
     primary: {
       light: "oklch(0.6489 0.237 26.9728)",
       dark: "oklch(0.7044 0.1872 23.1858)",
+    },
+  },
+  {
+    label: "emerald",
+    value: "emerald",
+    primary: {
+      light: "oklch(0.5 0.16 162)",
+      dark: "oklch(0.66 0.17 162)",
     },
   },
   {

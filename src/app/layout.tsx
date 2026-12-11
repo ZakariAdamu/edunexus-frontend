@@ -15,7 +15,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(APP_CONFIG.url),
   applicationName: APP_CONFIG.name,
-  authors: [{ name: "Arham Khan", url: "https://github.com/arhamkhnz" }],
+  authors: [{ name: "Zakari Adamu", url: "https://github.com/ZakariAdamu" }],
   title: APP_CONFIG.meta.title,
   description: APP_CONFIG.meta.description,
   openGraph: {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@arhamkhnz",
+    creator: "@zakariadamu",
   },
 };
 
