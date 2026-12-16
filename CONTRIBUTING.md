@@ -1,127 +1,62 @@
-# Contributing to Studio Admin
+# Contributing to EduNexus
 
-Thanks for showing interest in improving **Studio Admin** (repo: `next-shadcn-admin-dashboard`).  
-This guide will help you set up your environment and understand how to contribute.
+Thanks for contributing to the EduNexus frontend. This repository is an evolving School Management System and Learning Management System frontend; many dashboard screens still use local illustrative data.
 
----
+## Before making changes
 
-## Overview
+- Read [AGENTS.md](AGENTS.md) for project architecture, Next.js/shadcn guidance, and protected directories.
+- Inspect the current implementation and existing worktree changes before replacing code.
+- For backend integration, inspect the separate EduNexus API repository and verify its actual contract. Do not infer endpoints, fields, or authorization behavior from frontend fixtures.
+- Keep implemented functionality distinct from planned product capabilities in UI copy and documentation.
 
-This project is built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, and **Shadcn UI**.  
-The goal is to keep the codebase modular, scalable, and easy to extend.
+## Local setup
 
----
+Use pnpm 12.23.0, as declared by the project:
 
-## Project Layout
-
-We use a **colocation-based file system**. Each feature keeps its own pages, components, and logic.
-
-```
-src
-├── app               # Next.js routes (App Router)
-│   ├── (auth)        # Auth layouts & screens
-│   ├── (main)        # Main dashboard routes
-│   │   └── (dashboard)
-│   │       ├── crm
-│   │       ├── finance
-│   │       ├── default
-│   │       └── ...
-│   └── layout.tsx
-├── components        # Shared UI components
-├── hooks             # Reusable hooks
-├── lib               # Config & utilities
-├── styles            # Tailwind / theme setup
-└── types             # TypeScript definitions
+```bash
+pnpm install
+pnpm dev
 ```
 
-If you’d like a more detailed example of this setup, check out the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-template), where the full structure is explained with examples.
+The development server starts at [http://localhost:3000](http://localhost:3000). Set `NEXT_PUBLIC_APP_URL` in `.env.local` only when overriding the default canonical frontend URL; it is public configuration, not a secret.
 
----
+## Project layout
 
-## Getting Started
+- Public landing page: `src/app/(external)/`
+- Authentication UI: `src/app/(main)/auth/`
+- Dashboard routes: `src/app/(main)/dashboard/`
+- Dashboard-local components and data: each route's `_components/`
+- Shared application components: `src/components/`
+- State/preferences: `src/stores/` and `src/lib/preferences/`
+- Themes: `src/styles/presets/`
 
-### Fork and Clone the Repository
+Keep feature-specific code colocated until it is reused. Keep pages as Server Components unless client-side interaction or browser APIs require a Client Component.
 
-1. Fork the Repository
-   
-   Click [here](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/fork) to fork the repository.
+## Development checks
 
-2. Clone the Repository  
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/next-shadcn-admin-dashboard.git
-   ```
-   
-3. Navigate into the Project  
-   ```bash
-   cd next-shadcn-admin-dashboard
-   ```
+```bash
+pnpm lint
+pnpm check
+pnpm exec tsc --noEmit
+pnpm build
+```
 
-4. **Install dependencies**
-   ```bash
-   npm install
-   ```
+There is no automated test script yet. Run the checks relevant to the change and include their results in the pull request. `pnpm format` and `pnpm check:fix` modify files.
 
-5. **Run the dev server**
-   ```bash
-   npm run dev
-   ```
-   App will be available at [http://localhost:3000](http://localhost:3000).
+## Contribution workflow
 
----
+1. Create a focused branch for the change.
+2. Describe the behavior and implementation plan before substantial work.
+3. Follow TypeScript, accessibility, responsive design, semantic theme-token, and Biome conventions.
+4. Reuse existing components and avoid unnecessary dependencies.
+5. Do not modify `src/components/ui/` or `src/components/calendar/` unless explicitly authorized.
+6. Use a conventional commit prefix such as `feat:`, `fix:`, `docs:`, or `chore:`.
+7. Open a pull request with a concise summary, verification results, and screenshots for material visual changes.
 
-## Contribution Flow
+## Product and security boundaries
 
-- Always create a new branch before working on changes:
-  ```bash
-  git checkout -b feature/my-update
-  ```
+The intended roles are Admin, Teacher, Student, and Parent, but frontend route visibility is not authorization. Do not put credentials, database details, private API keys, or privileged tokens in frontend code or `NEXT_PUBLIC_` environment variables. Login and registration currently demonstrate client-side validation only.
 
-- Use clear commit messages:
-  ```bash
-  git commit -m "feat: add finance dashboard screen"
-  ```
+## License and attribution
 
-- Open a Pull Request once ready.
-- If your change adds a new UI screen or component, include a screenshot in your PR description.
-
----
-
-## Where to Contribute
-
-- **External Pages**: Landing pages or other non-dashboard routes → `src/app/(external)/`  
-- **Auth Screens**: Login, register, and authentication layouts → `src/app/(main)/auth/`  
-- **Dashboard Screens**: Feature dashboards like CRM, Finance, Analytics → `src/app/(main)/dashboard/`
-- **Components**: Reusable UI goes in `src/components/`  
-- **Hooks**: Custom logic goes in `src/hooks/`  
-- **Themes**: New presets under `src/styles/presets/`  
-
----
-
-## Guidelines
-
-- Prefer **TypeScript types** over `any`
-- Husky pre-commit hooks are enabled - linting and formatting run automatically when you commit, and if there are errors the commit will be blocked until they are fixed. 
-- Follow **Shadcn UI** style & Tailwind v4 conventions
-- Keep accessibility in mind (ARIA, keyboard nav)
-- Use clear commit messages with conventional prefixes (`feat:`, `fix:`, `chore:`, etc.)
-- Avoid unnecessary dependencies — prefer existing utilities where possible
-
----
-
-## Submitting PRs
-
-- Open a Pull Request once your changes are ready.  
-- Ensure your branch is up to date with `main` before submitting.  
-- Reference any related issue in your PR for context.
-
----
-
-## Questions & Support
-
-- Report bugs, suggestions, or issues via [GitHub Issues](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/issues)
-
----
-
-Your contributions keep this project growing. 🚀
-
-**Happy Vibe Coding!**
+The original MIT license and its copyright notice are retained in [LICENSE](LICENSE). This codebase originated from the Studio Admin dashboard template by Mohammed Arham Khan; EduNexus is the current product identity.

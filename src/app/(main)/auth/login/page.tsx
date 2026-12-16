@@ -5,31 +5,32 @@ import type { Metadata } from "next";
 
 import { APP_CONFIG } from "@/config/app-config";
 
-import { LoginForm } from "../../_components/login-form";
-import { GoogleButton } from "../../_components/social-auth/google-button";
+import { LoginForm } from "../_components/login-form";
+// import { GoogleButton } from "../_components/social-auth/google-button";
 
 export const metadata: Metadata = {
-  title: "Open Source Branded Login Page with shadcn/ui",
-  description:
-    "Explore an open source branded login page with a two-column layout, social sign-in, and email and password fields.",
+  title: "Sign in | EduNexus",
+  description: "Sign in to EduNexus, the school and learning management platform.",
   alternates: {
-    canonical: "/auth/v2/login",
+    canonical: "/auth/login",
   },
 };
 
 export default function LoginV2() {
   return (
     <>
-      <div className="mx-auto flex w-full flex-col justify-center space-y-8 sm:w-[350px]">
+      <div className="mx-auto flex w-full flex-col justify-center space-y-8 sm:w-[400px] sm:p-2 md:w-[500px] lg:w-[540px]">
         <div className="space-y-2 text-center">
           <h1 className="text-3xl font-medium">Login to your account</h1>
           <p className="text-muted-foreground text-sm">Please enter your details to login.</p>
         </div>
         <div className="space-y-4">
-          <GoogleButton className="w-full" />
-          <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
-            <span className="bg-background text-muted-foreground relative z-10 px-2">Or continue with</span>
-          </div>
+          {/* <GoogleButton className="w-full" />
+					<div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
+						<span className="bg-background text-muted-foreground relative z-10 px-2">
+							Or continue with
+						</span>
+					</div> */}
           <LoginForm />
         </div>
       </div>

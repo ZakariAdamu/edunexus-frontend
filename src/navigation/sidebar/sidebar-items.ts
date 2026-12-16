@@ -1,37 +1,4 @@
-import {
-  Banknote,
-  Bitcoin,
-  BoxesLinked,
-  Calendar,
-  ChartBar,
-  CheckSquare,
-  ContactRound,
-  Fingerprint,
-  FolderOpen,
-  Forklift,
-  Gauge,
-  GraduationCap,
-  HeartPulse,
-  Hotel,
-  Kanban,
-  LayoutDashboard,
-  ListTodo,
-  Lock,
-  type LucideIcon,
-  Mail,
-  MessageSquare,
-  Package,
-  ReceiptText,
-  ScanBarcode,
-  School,
-  Server,
-  ShoppingBag,
-  SquareArrowUpRight,
-  Stethoscope,
-  UserRound,
-  Users,
-  UtensilsCrossed,
-} from "lucide-react";
+import { Banknote, BoxesLinked, GraduationCap, LayoutDashboard, type LucideIcon, School, Users } from "lucide-react";
 
 export type NavBadge = "new" | "updated" | "soon";
 

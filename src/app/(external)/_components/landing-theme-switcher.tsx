@@ -1,44 +1,40 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
-const THEME_CYCLE = ["light", "dark", "system"] as const;
-
 export function LandingThemeSwitcher() {
-  const { themeMode, setPreference } = usePreferencesStore(
+  const { resolvedThemeMode, setPreference } = usePreferencesStore(
     useShallow((state) => ({
-      themeMode: state.values.theme_mode,
+      resolvedThemeMode: state.resolvedThemeMode,
       setPreference: state.setPreference,
     })),
   );
 
-  const cycleTheme = () => {
-    const currentIndex = THEME_CYCLE.indexOf(themeMode);
-    const nextTheme = THEME_CYCLE[(currentIndex + 1) % THEME_CYCLE.length];
-    const updateTheme = () => setPreference("theme_mode", nextTheme);
+  const isDark = resolvedThemeMode === "dark";
+  const toggleTheme = () => {
+    const nextTheme = isDark ? "light" : "dark";
 
-    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      updateTheme();
+    if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.startViewTransition(() => setPreference("theme_mode", nextTheme));
       return;
     }
 
-    document.startViewTransition(updateTheme);
+    setPreference("theme_mode", nextTheme);
   };
 
   return (
     <Button
       size="icon"
       variant="ghost"
-      onClick={cycleTheme}
-      aria-label={`Current theme: ${themeMode}. Click to cycle themes`}
+      onClick={toggleTheme}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
-      <Monitor className="hidden [html[data-theme-mode=system]_&]:block" />
-      <Sun className="hidden dark:block [html[data-theme-mode=system]_&]:hidden" />
-      <Moon className="block dark:hidden [html[data-theme-mode=system]_&]:hidden" />
+      {isDark ? <Sun /> : <Moon />}
     </Button>
   );
 }
