@@ -1,3 +1,11 @@
-npm run generate:presets
+#!/usr/bin/env sh
+set -e
+
+echo "🔍 Generating theme presets..."
+pnpm run generate:presets
 git add src/lib/preferences/theme.ts
-npm exec -- lint-staged
+
+echo "🔍 Checking staged files..."
+pnpm exec lint-staged
+
+echo "✅ Pre-commit passed!"
