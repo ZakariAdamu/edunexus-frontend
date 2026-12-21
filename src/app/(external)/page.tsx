@@ -1,29 +1,35 @@
-import Link from "next/link";
-
 import type { Metadata } from "next";
 
-import { AppLogo } from "@/components/app-logo";
-import { Separator } from "@/components/ui/separator";
 import { APP_CONFIG } from "@/config/app-config";
 
 import { Footer } from "./_components/footer";
-import { Intro } from "./_components/intro";
-import { LandingThemeSwitcher } from "./_components/landing-theme-switcher";
-import { Overview } from "./_components/overview";
-import { Showcase } from "./_components/showcase";
+import { HeroSection } from "./_components/hero-section";
+import {
+  AIShowcase,
+  FAQSection,
+  FinalCTA,
+  HowItWorks,
+  LMSShowcase,
+  PlatformCapabilities,
+  SchoolManagementShowcase,
+} from "./_components/landing-sections";
+import { SiteHeader } from "./_components/site-header";
 import styles from "./landing.module.css";
 
 export const metadata: Metadata = {
   title: APP_CONFIG.meta.title,
   description: APP_CONFIG.meta.description,
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: APP_CONFIG.name,
     locale: "en_US",
     url: "/",
+    title: APP_CONFIG.meta.title,
+    description: APP_CONFIG.meta.description,
+  },
+  twitter: {
+    card: "summary_large_image",
     title: APP_CONFIG.meta.title,
     description: APP_CONFIG.meta.description,
   },
@@ -38,32 +44,27 @@ export default function Home() {
         "@id": `${APP_CONFIG.url}/#website`,
         name: APP_CONFIG.name,
         description: APP_CONFIG.meta.description,
-        url: new URL("/", APP_CONFIG.url).href,
+        url: APP_CONFIG.url,
         inLanguage: "en",
       },
       {
-        "@type": "SoftwareSourceCode",
-        "@id": `${APP_CONFIG.url}/#source-code`,
+        "@type": "SoftwareApplication",
+        "@id": `${APP_CONFIG.url}/#application`,
         name: APP_CONFIG.name,
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Web",
         description: APP_CONFIG.meta.description,
-        url: new URL("/", APP_CONFIG.url).href,
+        url: APP_CONFIG.url,
         codeRepository: APP_CONFIG.repository,
-        license: `${APP_CONFIG.repository}/blob/main/LICENSE`,
-        programmingLanguage: "TypeScript",
-        runtimePlatform: "Next.js, React",
-        isPartOf: { "@id": `${APP_CONFIG.url}/#website` },
-        author: {
-          "@type": "Person",
-          name: "Zakari Adamu",
-          url: "https://github.com/ZakariAdamu",
-        },
       },
     ],
   };
 
-  // Keeps landing-page colors independent from saved dashboard theme presets.
   return (
-    <main className={`${styles.landing} bg-background text-foreground min-h-screen`} data-landing-page>
+    <main
+      className={`${styles.landing} bg-background text-foreground min-h-screen overflow-x-hidden`}
+      data-landing-page
+    >
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD uses app configuration with HTML-sensitive characters escaped.
@@ -71,26 +72,16 @@ export default function Home() {
           __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4 sm:gap-8 sm:p-6 md:p-8">
-        <header className="flex items-start justify-between gap-4 sm:items-center sm:gap-6">
-          <Link
-            className="inline-flex items-center gap-2 text-base font-medium tracking-tight"
-            href="/"
-            aria-label="Studio Admin home"
-            prefetch={false}
-          >
-            <AppLogo className="size-4 shrink-0" />
-            <span>EduNexus</span>
-          </Link>
-          <LandingThemeSwitcher />
-        </header>
-        <Intro />
-        <Showcase />
-        <Separator />
-        <Overview />
-        <Separator />
-        <Footer />
-      </div>
+      <SiteHeader />
+      <HeroSection />
+      <PlatformCapabilities />
+      <AIShowcase />
+      <SchoolManagementShowcase />
+      <LMSShowcase />
+      <HowItWorks />
+      <FinalCTA />
+      <FAQSection />
+      <Footer />
     </main>
   );
 }

@@ -67,3 +67,14 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
+
+/* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules global selector. */
+:global(html) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules global selector. */
+:global(section[id]) {
+  scroll-margin-top: 5rem;
+}

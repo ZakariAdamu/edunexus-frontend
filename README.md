@@ -1,152 +1,136 @@
-# Next.js Admin Template with TypeScript & Shadcn UI
+# EduNexus
 
-**Studio Admin** - Includes multiple dashboards, authentication layouts, customizable theme presets, and more.
+### Learn · Manage · Thrive
 
-<img src="https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/main/media/dashboard.png?version=5" alt="Dashboard Screenshot">
+EduNexus is an intelligent School Management System (SMS) and Learning Management System (LMS) designed to simplify school administration, empower educators, support students, and connect parents through an integrated digital education platform.
 
-Most admin templates I found, free or paid, felt cluttered, outdated, or too rigid. I built this as a cleaner alternative with features often missing in others, such as theme toggling and layout controls, while keeping the design modern, minimal, and flexible.
+This repository contains the EduNexus frontend. It is an evolving product prototype, not a fully connected school information system. The application currently demonstrates its landing experience, dashboard layouts, account-form UI, theme preferences, and illustrative workflows. Backend integration and persistent school operations remain planned.
 
-> **View demo:** [studio admin](https://studio-admin.arhamkhnz.com)
+## Product objectives
 
-> [!NOTE]
-> Looking for the Base UI version? Check out [next-shadcn-admin-dashboard-baseui](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui).
->
-> Looking for the React Aria version? Check out [arhamkhnz/next-shadcn-admin-dashboard-aria](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria).
->
-> Looking for the TanStack Start version? Check out [tanstack-shadcn-admin-dashboard](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard).
+EduNexus is being developed toward a unified platform for:
 
-> [!TIP]
-> If you're looking for individual blocks, please refer to [Studio Blocks](https://studio-blocks.arhamkhnz.com/).
+- School administration and management.
+- User and role management.
+- Academic years, classes, and subjects.
+- Teacher and student management.
+- Timetables and academic scheduling.
+- Examinations and assessments, including educator-reviewed AI-assisted workflows.
+- Learning management and parent engagement.
+- Notifications, reporting, and analytics.
 
-## Features
+These are product objectives, not a claim that every workflow is implemented. The intended user roles are Admin, Teacher, Student, and Parent; role-specific authorization is not currently implemented.
 
-- Built with Next.js 16, TypeScript, Tailwind CSS v4, and Shadcn UI  
-- Responsive and mobile-friendly  
-- Customizable theme presets (light/dark modes with color schemes like Tangerine, Brutalist, and more)  
-- Flexible layouts (collapsible sidebar, variable content widths)  
-- Authentication flows and screens  
-- Prebuilt dashboards (Default, CRM, Finance, Analytics, Productivity) plus legacy variants  
-- Role-Based Access Control (RBAC) with config-driven UI and multi-tenant support *(planned)*  
+## Current implementation status
 
-> [!NOTE]
-> The default dashboard uses the **shadcn neutral** theme.  
-> It also includes additional color presets inspired by [Tweakcn](https://tweakcn.com):  
->
-> - Tangerine  
-> - Neo Brutalism  
-> - Soft Pop  
->
-> You can create more presets by following the same structure as the existing ones.
+**Present in this frontend:** a responsive public landing page; dashboard and feature UI prototypes; locally defined sample data; theme and layout preferences; and login/registration screens with client-side form validation. The AI examination workflow on the landing page is illustrative.
 
-> Looking for the **Next.js 15** version?  
-> Check out the [`archive/next15`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next15) branch.  
-> This branch contains the setup prior to upgrading to Next 16 and the React Compiler.
+**Not connected or not implemented:** authentication, authorization, server-side sessions, school data persistence, live SMS/LMS workflows, notification delivery, and AI examination generation. Login and registration currently validate in the browser and display a demonstration toast; they do not send credentials to a server. The disabled proxy file is not an access-control mechanism.
 
-> Looking for the **Next.js 14 + Tailwind CSS v3** version?  
-> Check out the [`archive/next14-tailwindv3`](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/tree/archive/next14-tailwindv3) branch.  
-> It has a different color theme and is not actively maintained, but I try to keep it updated with major changes.  
+## Technology stack
 
-## Tech Stack
+- Next.js 16 App Router, React 19, and TypeScript 6.
+- Tailwind CSS v4 and shadcn/ui (`radix-nova` style).
+- Lucide React icons.
+- Zustand for preferences and TanStack Table v9 for table experiences.
+- React Hook Form, `@hookform/resolvers`, and Zod for forms and client-side validation.
+- Biome for linting, formatting, and checks.
+- Existing visualization and interaction packages include Recharts, FullCalendar, dnd-kit, Motion, and Three.js with React Three Fiber.
+- Native `fetch` is used in selected UI code. No backend API client or query library is configured.
 
-- **Framework**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4  
-- **UI Components**: Shadcn UI  
-- **Validation**: Zod  
-- **Forms & State Management**: React Hook Form, Zustand  
-- **Tables & Data Handling**: TanStack Table  
-- **Tooling & DX**: Biome, Husky  
+## Project structure
 
-## Screens
-
-### Available
-- Default Dashboard  
-- CRM Dashboard  
-- Finance Dashboard  
-- Analytics Dashboard  
-- Productivity Dashboard  
-- E-commerce Dashboard  
-- Academy Dashboard  
-- Logistics Dashboard  
-- Infrastructure Dashboard  
-- File Manager  
-- Patient Monitoring  
-- Crypto Dashboard  
-- HR Dashboard  
-- Products Page  
-- Chat Page  
-- Email Page  
-- Profile  
-- Users Management  
-- Roles Management  
-- Kanban Board  
-- Tasks Page  
-- Invoice Page  
-- Calendar Page  
-- Authentication (4 screens)  
-- Legacy: Default v1, CRM v1, Finance v1, Analytics v1
-
-### Planned
-- Healthcare Dashboard
-- POS Dashboard
-- Restaurant Dashboard
-- Hotel Dashboard
-
-## Colocation File System Architecture
-
-This project follows a **colocation-based architecture** each feature keeps its own pages, components, and logic inside its route folder.  
-Shared UI, hooks, and configuration live at the top level, making the codebase modular, scalable, and easier to maintain as the app grows.
-
-For a full breakdown of the structure with examples, see the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-template).
-
-## Getting Started
-
-You can run this project locally, or deploy it instantly with Vercel.
-
-### Deploy with Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Farhamkhnz%2Fnext-shadcn-admin-dashboard)
-
-_Deploy your own copy with one click._
-
-### Run locally
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/arhamkhnz/next-shadcn-admin-dashboard.git
-   ```
-   
-2. **Navigate into the project**
-   ```bash
-    cd next-shadcn-admin-dashboard
-   ```
-   
-3. **Install dependencies**
-   ```bash
-    npm install
-   ```
-
-4. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-Your app will be running at [http://localhost:3000](http://localhost:3000)
-
-### Formatting and Linting
-
-Format, lint, and organize imports
-```bash
-npx @biomejs/biome check --write
+```text
+src/
+  app/
+    (external)/       Public landing route and colocated components
+    (main)/auth/       Login and registration UI
+    (main)/dashboard/ Dashboard shell and feature routes
+    (main)/chat/       Chat UI prototype
+    (main)/mail/       Mail UI prototype
+  components/          Shared application components
+  config/              Product and runtime configuration
+  hooks/               Shared hooks
+  lib/                 Utilities, preferences, and app-icon generation
+  navigation/          Sidebar configuration
+  scripts/             Theme and preference bootstrap scripts
+  server/              Preference cookie server actions
+  stores/               Zustand preference store
+  styles/               Theme presets and global style assets
 ```
-> For more information on available rules, fixes, and CLI options, refer to the [Biome documentation](https://biomejs.dev/).
 
----
+Feature-specific components, schemas, and sample data live alongside the route that owns them in `_components/` directories.
 
-> [!IMPORTANT]  
-> This project is updated frequently. If you’re working from a fork or an older clone, pull the latest changes before syncing. Some updates may include breaking changes.
+## Requirements
 
----
+- Node.js compatible with the installed Next.js 16 release.
+- pnpm 12.23.0, as declared in `package.json`.
 
-Contributions are welcome. Feel free to open issues, feature requests, or start a discussion.
+## Local development
 
+```bash
+git clone https://github.com/ZakariAdamu/edunexus-frontend.git
+cd edunexus-frontend
+```
 
-**Happy Vibe Coding!**
+```bash
+pnpm install
+pnpm dev
+```
+
+The development server is available at [http://localhost:3000](http://localhost:3000).
+
+### Environment configuration
+
+The canonical frontend URL defaults to `https://edunexus-omega.vercel.app`. To override it locally, create `.env.local`:
+
+```env
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_AUTH_LOGIN_IMAGE_URL=https://your-image-host.com/edunexus-login-school.jpg
+NEXT_PUBLIC_AUTH_REGISTER_IMAGE_URL=https://your-image-host.com/edunexus-register-school.jpg
+```
+
+All three values are public. The URL is used for canonical metadata, structured data, the sitemap, robots metadata, and the web manifest. The optional login and registration image URLs populate the authentication photo panel; missing or failed images show the branded fallback. No backend API URL or credentials are currently configured. Never put secrets in `NEXT_PUBLIC_` variables.
+
+Browser and Apple touch icons are generated from `src/app/icon.tsx` and `src/app/apple-icon.tsx`; there are no separate favicon image files to configure.
+
+## Development commands
+
+| Command                     | Purpose                                                         |
+| --------------------------- | --------------------------------------------------------------- |
+| `pnpm dev`                  | Start the Next.js development server.                           |
+| `pnpm build`                | Create the production build.                                    |
+| `pnpm start`                | Serve the production build locally.                             |
+| `pnpm lint`                 | Run Biome lint checks.                                          |
+| `pnpm check`                | Run Biome checks, including formatting.                         |
+| `pnpm format`               | Format files in place with Biome.                               |
+| `pnpm check:fix`            | Apply Biome fixes in place.                                     |
+| `pnpm exec tsc --noEmit`    | Run TypeScript checking; there is no dedicated package script.  |
+| `pnpm run generate:presets` | Generate theme presets.                                         |
+| `pnpm run deploy`           | Invoke the configured OpenNext Cloudflare build/deploy command. |
+
+There is no automated test script at present. The deploy script references `opennextjs-cloudflare`, which is not listed as a project dependency; confirm the deployment environment provides it before using that script. The deployed frontend currently uses the canonical Vercel URL above.
+
+## Backend API integration
+
+The frontend is intended to integrate with a separate EduNexus backend API repository. That API, not this UI repository, should define authentication, authorization, persisted school records, and business rules. No API base URL, endpoint contract, or client is configured here yet. Before implementing integration, verify the backend repository’s current routes, request/response schemas, authentication model, and CORS policy; document the agreed public API configuration here once available. Do not infer endpoints or database fields from mock data.
+
+## Authentication and authorization
+
+The current login and registration pages are presentation prototypes. React Hook Form and Zod validate inputs in the browser, and submission produces a local toast; no credentials are sent to an authentication service. There is no session/token handling or role-based route protection. `src/proxy.disabled.ts` is intentionally inactive. The intended Admin, Teacher, Student, and Parent roles require backend authorization and corresponding frontend integration before they can be described as supported roles.
+
+## Planned milestones
+
+1. Agree and document the backend API contract, environment configuration, and authentication/session flow.
+2. Implement account onboarding, authorization, and role-aware experiences for Admin, Teacher, Student, and Parent.
+3. Connect school setup, academic years, classes, subjects, teacher/student records, and timetables to persisted API data.
+4. Build connected examinations, assessments, LMS, and parent-engagement workflows; add AI assistance only with an implemented service and educator review.
+5. Integrate notifications, reporting, and analytics, then add automated coverage for critical workflows.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository workflow and implementation conventions. Keep changes scoped, document whether behavior is implemented or planned, and do not modify `src/components/ui/` or `src/components/calendar/` without explicit instruction.
+
+## Attribution and license
+
+EduNexus is the product identity of this repository. The frontend originated from the Studio Admin dashboard template by Mohammed Arham Khan. The original MIT license and its copyright notice are retained in [LICENSE](LICENSE); that attribution is not an EduNexus product endorsement.

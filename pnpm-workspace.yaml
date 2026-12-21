@@ -1,6 +1,6 @@
 permissions:
-  '@tanstack/react-table':
-    skills: [getting-started, table-state]
+  "@tanstack/react-table":
+    skills: [ getting-started, table-state ]
 skills:
   dirs:
     - .agent/skills

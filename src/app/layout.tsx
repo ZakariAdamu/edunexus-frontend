@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_CONFIG } from "@/config/app-config";
+import { SessionProvider } from "@/features/auth/session-provider";
 import { fontVars } from "@/lib/fonts/registry";
 import { PREFERENCE_DEFAULTS } from "@/lib/preferences/preferences-config";
 import { ThemeBootScript } from "@/scripts/theme-boot";
@@ -15,17 +16,22 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(APP_CONFIG.url),
   applicationName: APP_CONFIG.name,
-  authors: [{ name: "Zakari Adamu", url: "https://github.com/ZakariAdamu" }],
+  authors: [{ name: APP_CONFIG.name }],
+  creator: APP_CONFIG.name,
+  publisher: APP_CONFIG.name,
   title: APP_CONFIG.meta.title,
   description: APP_CONFIG.meta.description,
   openGraph: {
     type: "website",
     siteName: APP_CONFIG.name,
     locale: "en_US",
+    title: APP_CONFIG.meta.title,
+    description: APP_CONFIG.meta.description,
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@zakariadamu",
+    title: APP_CONFIG.meta.title,
+    description: APP_CONFIG.meta.description,
   },
 };
 
@@ -64,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body className={`${fontVars} min-h-screen antialiased`}>
         <TooltipProvider>
           <PreferencesStoreProvider initialValues={PREFERENCE_DEFAULTS}>
-            {children}
+            <SessionProvider>{children}</SessionProvider>
             <Toaster />
           </PreferencesStoreProvider>
         </TooltipProvider>
